@@ -15,7 +15,7 @@ function animRing(){
   if(cursorRing){ cursorRing.style.left=rx+'px'; cursorRing.style.top=ry+'px'; }
   requestAnimationFrame(animRing);
 }
-animRing();
+if(!window.matchMedia('(hover:none)').matches) animRing();
 document.querySelectorAll('a,button,.flip-card,.nav-cta').forEach(el=>{
   el.addEventListener('mouseenter',()=>{ if(cursorRing){ cursorRing.style.transform='translate(-50%,-50%) scale(1.8)'; cursorRing.style.borderColor='rgba(201,151,42,.5)'; } });
   el.addEventListener('mouseleave',()=>{ if(cursorRing){ cursorRing.style.transform='translate(-50%,-50%) scale(1)'; cursorRing.style.borderColor='var(--gold)'; } });
@@ -261,8 +261,10 @@ if(prog){
   var track=document.getElementById('qhTrack');
   var fill=document.getElementById('qhFill');
   if(!section||!track) return;
+  var mqMobile=window.matchMedia('(max-width:768px)');
   var ticking=false;
   function update(){
+    if(mqMobile.matches){track.style.transform='';return;}
     var rect=section.getBoundingClientRect();
     var total=section.offsetHeight-window.innerHeight;
     var scrolled=Math.max(0,-rect.top);

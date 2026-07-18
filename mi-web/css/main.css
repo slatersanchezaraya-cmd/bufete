@@ -87,7 +87,7 @@ body:hover .cursor-dot{opacity:1}
 .nav-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold2),var(--gold));opacity:0;transition:opacity .3s}
 .nav-cta:hover::before{opacity:1}
 .nav-cta span{position:relative;z-index:1}
-.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;cursor:none}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;cursor:pointer}
 .hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s;display:block}
 .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .hamburger.active span:nth-child(2){opacity:0}
@@ -825,3 +825,71 @@ footer{background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);paddi
 .tm-avatar:hover .tm-tip{opacity:1}
 .tm-center-label{color:var(--gold);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;margin-bottom:.5rem;display:block}
 @media(prefers-reduced-motion:reduce){.tm-avatar{transition:none}}
+
+/* ══════════════════════════════════════════
+   MOBILE FIXES
+   ══════════════════════════════════════════ */
+
+/* Bloquear el scroll horizontal a nivel de página.
+   clip no crea scroll-container, así position:sticky sigue funcionando */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+img,svg,video{max-width:100%}
+
+/* Dispositivos táctiles: sin cursor personalizado */
+@media(hover:none){
+  body{cursor:auto}
+  .cursor{display:none}
+  a,button{cursor:pointer}
+}
+
+@media(max-width:768px){
+  .nav-logo{font-size:1rem;gap:.4rem}
+  .nav-logo .scale-icon{font-size:1.2rem}
+
+  .hero{padding:110px 6% 70px;min-height:100vh;min-height:100svh}
+  .hero h1.hero-stacked{font-size:clamp(2.7rem,13vw,4rem)}
+  .hero-badge{font-size:.6rem;letter-spacing:2px;padding:.45rem 1rem}
+  .hero-desc{font-size:.92rem}
+  .hero-stats{margin-top:3rem;gap:1.25rem;flex-wrap:wrap}
+  .hstat-num{font-size:2rem}
+  .hero-scroll{display:none}
+
+  .section{padding:70px 6%}
+  .section-head{margin-bottom:2.5rem}
+
+  /* Las revelaciones laterales pasan a verticales: el translateX
+     empujaba el ancho de la página y dejaba mover el fondo */
+  .reveal-left,.reveal-right{transform:translateY(24px)}
+  .reveal-left.visible,.reveal-right.visible{transform:translateY(0)}
+
+  /* Carrusel "Qué hacemos": swipe nativo en vez de scroll vertical secuestrado */
+  .qhc-section{height:auto}
+  .qhc-sticky{position:static;height:auto;padding-bottom:3rem}
+  .qhc-header{padding:3rem 6% 0}
+  .qhc-viewport{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:1.75rem 0;scrollbar-width:none}
+  .qhc-viewport::-webkit-scrollbar{display:none}
+  .qhc-track{transform:none!important;gap:1rem;padding:0 6%}
+  .qhc-card{width:76vw;max-width:320px;height:420px;scroll-snap-align:center}
+  .qhc-progress{display:none}
+  .qhc-hint{position:static;text-align:center;padding:0;margin-top:.25rem;color:rgba(255,255,255,.3)}
+
+  .form-card{padding:1.75rem 1.25rem}
+  .chat-panel{bottom:8.5rem;max-height:min(480px,calc(100svh - 10rem))}
+}
+
+@media(max-width:600px){
+  .rs-sticky{height:100vh;height:100svh;padding:0 4%}
+  .rs-sticky .section-head{margin-bottom:1rem}
+  .rs-stack{width:min(92vw,400px);height:400px;margin-top:1rem}
+  .rs-card{padding:1.5rem;border-radius:16px}
+  .rs-quote{font-size:1rem;line-height:1.65}
+  .rs-counter{bottom:1rem}
+}
+
+@media(max-width:500px){
+  .hero-btns{flex-direction:column;width:100%}
+  .hero-btns .btn-gold,.hero-btns .btn-ghost{width:100%;justify-content:center;text-align:center}
+  .hstat-divider{display:none}
+  .hero-stats{width:100%;gap:1rem;justify-content:space-between}
+  .footer-grid{gap:2rem}
+}
